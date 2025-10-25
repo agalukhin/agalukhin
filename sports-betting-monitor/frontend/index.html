@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Betting Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📊 Sports Betting Monitor</h1>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label">Live Matches:</span>
+                    <span class="stat-value" id="liveMatchesCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Active Bets:</span>
+                    <span class="stat-value" id="activeBetsCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Opportunities:</span>
+                    <span class="stat-value" id="opportunitiesCount">0</span>
+                </div>
+                <button class="refresh-btn" onclick="refreshAll()">🔄 Refresh</button>
+            </div>
+        </header>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('opportunities')">
+                🎯 Opportunities
+            </button>
+            <button class="tab-btn" onclick="showTab('matches')">
+                ⚽ Live Matches
+            </button>
+            <button class="tab-btn" onclick="showTab('bets')">
+                📝 My Bets
+            </button>
+        </div>
+
+        <!-- Opportunities Tab -->
+        <div id="opportunities-tab" class="tab-content active">
+            <h2>Betting Opportunities</h2>
+
+            <div class="opportunities-section">
+                <h3>🎯 Initial Opportunities (High Odds)</h3>
+                <div id="initialOpportunities" class="opportunities-grid">
+                    <p class="no-data">No opportunities found</p>
+                </div>
+            </div>
+
+            <div class="opportunities-section">
+                <h3>💰 Hedge Opportunities (Lock Profit)</h3>
+                <div id="hedgeOpportunities" class="opportunities-grid">
+                    <p class="no-data">No hedge opportunities found</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Matches Tab -->
+        <div id="matches-tab" class="tab-content">
+            <h2>Live Matches</h2>
+            <div id="matchesList" class="matches-grid">
+                <p class="no-data">No live matches</p>
+            </div>
+        </div>
+
+        <!-- Bets Tab -->
+        <div id="bets-tab" class="tab-content">
+            <h2>My Bets</h2>
+            <div class="bets-filter">
+                <button onclick="filterBets('all')" class="filter-btn active">All</button>
+                <button onclick="filterBets('pending')" class="filter-btn">Pending</button>
+                <button onclick="filterBets('won')" class="filter-btn">Won</button>
+                <button onclick="filterBets('lost')" class="filter-btn">Lost</button>
+            </div>
+            <div id="betsList" class="bets-list">
+                <p class="no-data">No bets placed yet</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bet Modal -->
+    <div id="betModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBetModal()">&times;</span>
+            <h2 id="modalTitle">Place Bet</h2>
+            <form id="betForm">
+                <input type="hidden" id="betMatchId" name="match_external_id">
+                <input type="hidden" id="betType" name="bet_type">
+                <input type="hidden" id="betMarketType" name="market_type">
+                <input type="hidden" id="betMarketValue" name="market_value">
+                <input type="hidden" id="betOddValue" name="odd_value">
+
+                <div class="form-group">
+                    <label>Match:</label>
+                    <div id="betMatchInfo" class="match-info"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Bet:</label>
+                    <div id="betInfo" class="bet-info"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="betStake">Stake Amount:</label>
+                    <input type="number" id="betStake" name="stake" step="0.01" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Potential Win:</label>
+                    <div id="potentialWin" class="potential-win">0.00</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="betNotes">Notes (optional):</label>
+                    <textarea id="betNotes" name="notes" rows="3"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" onclick="closeBetModal()" class="btn-cancel">Cancel</button>
+                    <button type="submit" class="btn-submit">Place Bet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
